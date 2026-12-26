@@ -201,13 +201,20 @@ canvas{display:block;width:100%;height:clamp(150px,min(34vw,50svh),440px);margin
 .set>a.bob1{animation-duration:12s;animation-delay:-5s}
 .set>a.bob2{animation-duration:10s;animation-delay:-8s}
 .large a{width:clamp(340px,60vw,900px)}
-.small a{width:clamp(270px,40vw,600px)}
+.small a{width:clamp(320px,40vw,600px)}
 .set img{width:100%;height:auto}
+/* Each banner is a small profile: the photo overlaps the banner, the name and tag sit below. Sizes follow the card's width. */
+.set>a:has(.person),.grid a:has(.person){container-type:inline-size;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;box-shadow:0 0 0 1.5px var(--baby)}
+.person{display:flex;align-items:center;gap:3cqw;min-height:max(11cqw,46px);padding:0 3.4cqw 0 27cqw;position:relative;text-align:left}
+.person .face{position:absolute;left:3.4cqw;bottom:2.4cqw;width:20cqw;height:20cqw;border:.8cqw solid #fff;border-radius:50%;object-fit:cover;background:var(--baby)}
+.person .letter{display:grid;place-items:center;font:800 10cqw/1 var(--display);color:var(--ink)}
+.person strong{white-space:nowrap;font-size:clamp(17px,3.1cqw,26px);line-height:1.15}
+.person .tag{margin-left:auto;padding:.3em .9em;border-radius:99px;background:var(--baby);font-size:clamp(14px,2cqw,17px);font-weight:600}
 .pause{min-height:44px;padding:0;border:0;background:none;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @keyframes drift{to{transform:translateX(-50%)}}
 @keyframes bob{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:44px 32px;margin-top:clamp(36px,4vw,56px)}
-.grid img{width:100%;height:auto;border-radius:8px}
+.grid a>img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}
 .grid figcaption{margin-top:14px;font-size:17px;text-wrap:balance}
 .grid figure a{display:block;border-radius:8px}
 .opened{animation:open .7s cubic-bezier(.2,.7,.2,1)}

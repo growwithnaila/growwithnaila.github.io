@@ -235,6 +235,8 @@ dialog{text-align:left}
 .set>a.card{display:flex;flex-direction:column;justify-content:space-between;gap:34px;width:300px;min-height:230px;padding:24px;border-radius:4px;animation:none;text-align:left;text-decoration:none}
 .card span{font-size:16px;font-weight:600}
 .card strong{font:800 25px/1.12 var(--display);letter-spacing:-.02em}
+.card em,.post summary em{font:800 19px/1.2 var(--display);letter-spacing:-.01em}
+.post summary em{display:block;margin-top:12px}
 .card.pink{background:var(--baby)}
 .card.pink span{font-size:19px;font-weight:700}
 .card.white{background:#fff}

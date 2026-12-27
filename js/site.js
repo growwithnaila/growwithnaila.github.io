@@ -237,8 +237,8 @@
     message: (a) => [payWords(a), a.note && `Note: ${a.note}`, `${a.name}\n${a.email}`].filter(Boolean).join('\n\n'),
     ready: payForm.dataset.ready,
     sent: payForm.dataset.sent,
-    // The prices are in dollars, so the other currencies get a line about the amount.
-    changed: () => ($('pay-rate').textContent = $('currency-0').checked ? '' : $('pay-rate').dataset.text),
+    // Payments from abroad are not open yet. Rupees get a line about the amount, because the prices are in dollars.
+    changed: () => ($('pay-rate').textContent = $('currency-2').checked ? $('pay-rate').dataset.text : $('pay-rate').dataset.abroad),
   });
   // Whoever chose a plan above finds it chosen here too.
   document.querySelectorAll('[data-choose]').forEach((link) =>

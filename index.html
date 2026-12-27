@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-version="4d54cad6" lang="en">
+<html data-version="f518ed24" lang="en">
 <head>
 <meta charset="utf-8">
 <title>Naila Basher, LinkedIn personal branding strategist</title>
@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/icon-96.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=5f8b5ea2">
+<link rel="stylesheet" href="css/site.css?v=334bc034">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -95,7 +95,8 @@
 <div class="fields"><div><label for="pay-name">Your name</label><input id="pay-name" name="name" type="text" autocomplete="name" required aria-describedby="pay-name-error"><p class="error" id="pay-name-error"></p></div>
 <div><label for="pay-email">Your email</label><input id="pay-email" name="email" type="email" autocomplete="email" required aria-describedby="pay-email-error"><p class="error" id="pay-email-error"></p></div>
 <div class="whole"><label for="pay-note">Anything I should know? (optional)</label><textarea id="pay-note" name="note" rows="2"></textarea></div></div>
-<button type="submit" class="button">Write my request</button>
+<input type="checkbox" name="botcheck" hidden>
+<button type="submit" class="button">Send my request</button>
 <p class="status" id="pay-status" role="status"></p>
 <div class="message" id="pay-message" hidden><label for="pay-message-text">Your request to Naila</label><textarea id="pay-message-text" rows="8" readonly></textarea>
 <div class="row"><a class="button" id="pay-mail">Open in my email</a><button type="button" class="button outline" id="pay-copy">Copy it</button></div></div>
@@ -104,15 +105,20 @@
 </div></section>
 <section id="contact"><div class="wrap">
 <h2>Talk To <span class="nowrap">Me<i class="stop" aria-hidden="true"></i></span></h2><p class="lead">Four ways in. All of them reach me.</p><ul class="ways"><li><a href="https://calendly.com/nailabasher1234/new-meeting"><strong>Book a short brand strategy call</strong><span>30 minutes, one to one</span></a></li><li><a href="#form"><strong>Fill in the form</strong><span>Tell me what you need</span></a></li><li><a href="mailto:contentwriternaila@gmail.com"><strong>Email me</strong><span>contentwriternaila<wbr>@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/nailabasher"><strong>Find me on LinkedIn</strong><span>linkedin.com<wbr>/in/nailabasher</span></a></li></ul></div>
-<div class="wrap narrow"><form id="form" novalidate data-send-to="" data-key="" data-email="contentwriternaila@gmail.com"><h3>Tell me what you need</h3>
-<fieldset><legend>What do you need?</legend><div class="chips"><label><input type="radio" name="need" id="need-0" value="Profile" checked data-sentence="a profile" data-ask="What should people know you for?"><span>Profile</span></label><label><input type="radio" name="need" id="need-1" value="Banner" data-sentence="a banner" data-ask="What should your banner say or show?"><span>Banner</span></label><label><input type="radio" name="need" id="need-2" value="Posts" data-sentence="posts" data-ask="What do you want to write about?"><span>Posts</span></label><label><input type="radio" name="need" id="need-3" value="Everything" data-sentence="a whole LinkedIn" data-ask="What should people know you for?"><span>Everything</span></label><label><input type="radio" name="need" id="need-4" value="Just a question" data-sentence="" data-ask="What would you like to ask?"><span>Just a question</span></label></div></fieldset>
-<div id="feel-field"><fieldset><legend>How should it feel?</legend><div class="chips"><label><input type="radio" name="feel" id="feel-0" value="Simple" checked data-sentence="simple"><span>Simple</span></label><label><input type="radio" name="feel" id="feel-1" value="Bold" data-sentence="bold"><span>Bold</span></label><label><input type="radio" name="feel" id="feel-2" value="Warm" data-sentence="warm"><span>Warm</span></label><label><input type="radio" name="feel" id="feel-3" value="Witty" data-sentence="witty"><span>Witty</span></label></div></fieldset></div>
+<div class="wrap narrow"><form id="form" novalidate data-send-to="https://api.web3forms.com/submit" data-key="0b98558c-7e99-4432-a902-2fcddacdf486" data-email="contentwriternaila@gmail.com"><h3>Tell me what you need</h3>
+<fieldset><legend>What do you need?</legend><div class="chips"><label><input type="radio" name="need" id="need-0" value="Profile" checked data-sentence="a profile" data-ask="What should people know you for?" data-design="yes"><span>Profile</span></label><label><input type="radio" name="need" id="need-1" value="Banner" data-sentence="a banner" data-ask="What should your banner say or show?" data-design="yes"><span>Banner</span></label><label><input type="radio" name="need" id="need-2" value="Posts" data-sentence="posts" data-ask="What do you want to write about?"><span>Posts</span></label><label><input type="radio" name="need" id="need-3" value="Everything" data-sentence="a whole LinkedIn" data-ask="What should people know you for?" data-design="yes"><span>Everything</span></label><label><input type="radio" name="need" id="need-4" value="Just a question" data-sentence="" data-ask="What would you like to ask?"><span>Just a question</span></label></div></fieldset>
+<fieldset class="group" id="feel-field"><fieldset><legend>How should it feel?</legend><div class="chips"><label><input type="radio" name="feel" id="feel-0" value="Simple" checked data-sentence="simple"><span>Simple</span></label><label><input type="radio" name="feel" id="feel-1" value="Bold" data-sentence="bold"><span>Bold</span></label><label><input type="radio" name="feel" id="feel-2" value="Warm" data-sentence="warm"><span>Warm</span></label><label><input type="radio" name="feel" id="feel-3" value="Witty" data-sentence="witty"><span>Witty</span></label></div></fieldset></fieldset>
+<fieldset class="group" id="colour-field"><fieldset><legend>Which colours do you want?</legend><div class="chips"><label><input type="radio" name="colours" id="colours-0" value="My brand colours" checked><span>My brand colours</span></label><label><input type="radio" name="colours" id="colours-1" value="Dark"><span>Dark</span></label><label><input type="radio" name="colours" id="colours-2" value="Light"><span>Light</span></label><label><input type="radio" name="colours" id="colours-3" value="Bright"><span>Bright</span></label><label><input type="radio" name="colours" id="colours-4" value="You choose for me"><span>You choose for me</span></label></div></fieldset></fieldset>
 <p class="sentence" id="sentence" aria-live="polite"></p>
 <div class="fields"><div class="whole"><label for="detail" id="detail-label">What should people know you for?</label><textarea id="detail" name="detail" rows="3"></textarea></div>
+<fieldset class="whole group" id="brand-field"><label for="brand">What are your brand colours?</label><input id="brand" name="brand" type="text" placeholder="Navy and gold, or colour codes"></fieldset>
+<fieldset class="whole group fields" id="design-field"><div><label for="audience">Who do you want to reach?</label><input id="audience" name="audience" type="text" placeholder="SaaS founders, for example"></div>
+<div><label for="proof">Any result, number or logo I can show?</label><input id="proof" name="proof" type="text"></div></fieldset>
 <div><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error"></p></div>
 <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="error" id="email-error"></p></div>
 <div class="whole"><label for="profile">Your LinkedIn link, if you have one</label><input id="profile" name="profile" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="linkedin.com/in/you"></div></div>
-<button type="submit" class="button">Write my email</button>
+<input type="checkbox" name="botcheck" hidden>
+<button type="submit" class="button">Send to Naila</button>
 <p class="status" id="status" role="status"></p>
 <div class="message" id="message" hidden><label for="message-text">Your message to Naila</label><textarea id="message-text" rows="8" readonly></textarea>
 <div class="row"><a class="button" id="mail">Open in my email</a><button type="button" class="button outline" id="copy">Copy it</button></div></div>
@@ -126,6 +132,6 @@
 <div class="signature"><img src="assets/logo.webp" alt="Grow Your LinkedIn With Naila" width="1000" height="393" loading="lazy"></div></footer>
 </div>
 <dialog id="viewer" aria-labelledby="viewer-name"><img id="viewer-image" alt=""><div class="caption"><p><strong id="viewer-name"></strong> <span id="viewer-idea"></span></p><div class="row"><button type="button" class="button outline" id="viewer-back">Previous</button><button type="button" class="button outline" id="viewer-next">Next</button><button type="button" class="button" id="viewer-close">Close</button></div></div></dialog>
-<script src="js/site.js?v=e1642209"></script>
+<script src="js/site.js?v=50c494cc"></script>
 </body>
 </html>

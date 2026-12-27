@@ -126,7 +126,13 @@
     last.insertAdjacentHTML('beforeend', '<i class="stop" aria-hidden="true"></i>');
     $('sentence').replaceChildren(`${words.join(' ')} `, last);
     $('detail-label').textContent = picked('need').dataset.ask;
-    $('feel-field').hidden = !picked('need').dataset.sentence;
+    // A hidden question is also switched off, so its answer is never sent.
+    const ask = (id, wanted) => ($(id).disabled = $(id).hidden = !wanted);
+    const design = Boolean(picked('need').dataset.design);
+    ask('feel-field', picked('need').dataset.sentence);
+    ask('colour-field', design);
+    ask('brand-field', design && $('colours-0').checked);
+    ask('design-field', design);
   };
   const check = (input, problem) => {
     $(`${input.id}-error`).textContent = problem;
@@ -135,7 +141,7 @@
   };
 
   // Both forms check, send and fall back in the same way. Without a sending address they write an email for the visitor to send.
-  const wire = (el, id, { subject, message, extra, ready, sent, changed }) => {
+  const wire = (el, id, { subject, message, ready, sent, changed }) => {
     const part = (name) => $(`${id}${name}`);
     const say = (words) => (part('status').textContent = words);
     const checkName = () => check(part('name'), part('name').value.trim() ? '' : 'Add your name so I know who is asking.');
@@ -178,13 +184,17 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            ...answers,
-            ...extra(answers),
+            name: answers.name,
+            email: answers.email,
+            botcheck: answers.botcheck,
             subject: subject(answers),
+            message: message(answers),
+            from_name: 'Your website',
             ...(form.dataset.key && { access_key: form.dataset.key }),
           }),
         });
-        if (!reply.ok) throw new Error(reply.status);
+        const result = await reply.json();
+        if (!reply.ok || result.success === false) throw new Error(reply.status);
         el.reset();
         changed();
         say(sent);
@@ -206,15 +216,14 @@
     changed();
   };
 
+  const question = (name) => (name === 'colours' ? $('colour-field').querySelector('legend') : name === 'profile' ? { textContent: 'My LinkedIn' } : document.querySelector(`label[for=${name}]`)).textContent;
   wire(form, '', {
     subject: (a) => `${a.need}: ${a.name}`,
     message: (a) => [
       sentence(),
-      a.detail && `${$('detail-label').textContent} ${a.detail}`,
-      a.profile && `My LinkedIn: ${a.profile}`,
+      ...['detail', 'colours', 'brand', 'audience', 'proof', 'profile'].map((name) => a[name]?.trim() && `${question(name)}\n${a[name].trim()}`),
       `${a.name}\n${a.email}`,
     ].filter(Boolean).join('\n\n'),
-    extra: () => ({ message: sentence() }),
     ready: `Your message is ready. Open it in your email, or copy it and send it to ${form.dataset.email}.`,
     sent: 'Sent. I will reply to your email.',
     changed: showSentence,
@@ -226,7 +235,6 @@
   wire(payForm, 'pay-', {
     subject: (a) => `New payment request: ${a.plan}`,
     message: (a) => [payWords(a), a.note && `Note: ${a.note}`, `${a.name}\n${a.email}`].filter(Boolean).join('\n\n'),
-    extra: (a) => ({ message: payWords(a) }),
     ready: payForm.dataset.ready,
     sent: payForm.dataset.sent,
     // The prices are in dollars, so the other currencies get a line about the amount.

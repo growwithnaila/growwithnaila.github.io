@@ -13,7 +13,7 @@
     subject: (a) => `${form.dataset.subject}: ${a.name}`,
     message: (a) => [
       form.dataset.subject,
-      ...['profile', 'work', 'stuck', 'feel', 'colours', 'brand', 'proof']
+      ...['profile', 'work', 'feel', 'colours', 'brand', 'proof']
         .filter((name) => a[name]?.trim())
         .map((name) => `${question(picked(name) || $(name))}\n${a[name].trim()}`),
       `${a.name}\n${a.email}`,

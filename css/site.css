@@ -422,23 +422,44 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
 }
 
 /* The free guidance and free banner page, at /free/ */
-.free section{padding-block:clamp(48px,6vw,88px);text-align:center}
-.free .gift{padding-top:clamp(28px,5svh,60px)}
-.gift h1{font-size:clamp(33px,min(6.6vw,9svh),84px)}
-.yours{position:relative;width:min(620px,100%);margin:clamp(126px,16vw,162px) auto clamp(28px,3.4vw,44px)}
-.yours .sheet-card{width:100%;margin:0;border-radius:10px;box-shadow:0 0 0 1.5px var(--baby)}
-/* Mini Naila sits on the top edge of the banner, legs in front of it. */
-.sitter{position:absolute;z-index:1;right:6%;bottom:calc(100% - clamp(30px,5vw,50px));width:clamp(76px,12vw,128px);height:auto;transform-origin:50% 72%;animation:sway 5.2s ease-in-out infinite alternate}
-.blank{display:grid;align-items:center;aspect-ratio:4/1;padding:0 29% 0 27%;background:var(--baby);color:var(--ink);transition:background .35s,color .35s}
+.free section{padding-block:clamp(64px,7.5vw,112px);text-align:center}
+.free .gift{padding-block:clamp(56px,11svh,120px) clamp(48px,6vw,80px)}
+.gift h1{font-size:clamp(33px,min(6.6vw,11svh),92px)}
+.gift .button{margin-top:clamp(28px,3vw,40px)}
+/* A profile that explains itself: every part holds its own advice. */
+.free .guide{background:var(--baby)}
+.guide .stop{background:#fff}
+.yours{position:relative;width:min(860px,100%);margin:clamp(128px,16vw,204px) auto 0}
+.free .sheet-card{width:100%;margin:0}
+.guide .sheet-card{padding-bottom:0}
+/* Mini Naila sits on the top edge of the profile, legs in front of it. */
+.sitter{position:absolute;z-index:1;right:6%;bottom:calc(100% - clamp(30px,5.4vw,62px));width:clamp(84px,14vw,158px);height:auto;transform-origin:50% 72%;animation:sway 5.2s ease-in-out infinite alternate}
+.guide .yours .sitter{bottom:auto;top:0;transform:translateY(-70%);animation:none}
+.guide .sheet-card h3{font-size:clamp(25px,2.8vw,36px)}
+.guide .sheet-card p{max-width:31em;margin-top:6px;padding:0;text-wrap:pretty}
+.guide .blank{padding:0 26% 0 calc(4.6% + clamp(84px,16cqw,168px) + clamp(16px,2.6vw,28px));background:var(--blush)}
+.guide .blank p{margin-top:2px}
+.top-part{display:flex;gap:clamp(16px,2.6vw,28px);padding:0 4.6% clamp(20px,2.4vw,30px)}
+.top-part>div{padding-top:14px}
+.free .top-part svg{flex:none;align-self:flex-start;margin-bottom:0;margin-left:0}
+.part{padding:clamp(20px,2.4vw,30px) 4.6%;border-top:1.5px solid var(--baby)}
+.pins{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,14px);margin-top:18px}
+.pins li{display:grid;place-items:center;min-height:clamp(76px,10vw,112px);padding:10px;background:var(--blush);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
+.good .soon{margin-top:clamp(32px,4vw,52px)}
+.free .ask{background:var(--blush)}
+.ask .six{margin:clamp(30px,3.6vw,48px) 0}
+.ask .six i{background:#fff}
+.ask .six i:last-child{background:var(--bubble)}
+.ask form{margin-top:clamp(40px,4.6vw,64px)}
+.blank{display:grid;align-content:center;aspect-ratio:4/1;padding:0 27%;background:var(--baby);color:var(--ink);transition:background .35s,color .35s}
 .blank strong{font:800 clamp(14px,4.6cqw,35px)/1.05 var(--display);letter-spacing:-.03em;text-align:center;text-wrap:balance}
 [data-colours="1"] .blank{background:var(--ink);color:#fff}
-[data-colours="2"] .blank{background:var(--blush)}
+[data-colours="2"] .blank{background:#F1F1F1}
 [data-colours="3"] .blank{background:var(--bubble)}
 .its-name{overflow-wrap:anywhere}
-.free .gets{padding-block:clamp(40px,4.6vw,64px);background:var(--baby)}
-.gets ul{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,5vw,64px)}
-.gets h2,.ask h2{font-size:clamp(30px,3.6vw,46px)}
-.gets li p{max-width:18em;margin:10px auto 0;text-wrap:balance}
-.gets .soon{margin-top:clamp(26px,3vw,40px)}
-@media(max-width:560px){.gets ul{grid-template-columns:1fr}}
 .free .signature{text-align:center}
+@media(max-width:700px){
+  .guide .sheet-card{border-radius:10px}
+  .guide .blank{aspect-ratio:auto;min-height:150px;padding:44px 4.6% 52px;align-content:start}
+  .guide .blank p{max-width:11em;text-wrap:balance}
+}

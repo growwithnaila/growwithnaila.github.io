@@ -134,88 +134,7 @@
     ask('brand-field', design && $('colours-0').checked);
     ask('design-field', design);
   };
-  const check = (input, problem) => {
-    $(`${input.id}-error`).textContent = problem;
-    problem ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
-    return !problem;
-  };
-
-  // Both forms check, send and fall back in the same way. Without a sending address they write an email for the visitor to send.
-  const wire = (el, id, { subject, message, ready, sent, changed }) => {
-    const part = (name) => $(`${id}${name}`);
-    const say = (words) => (part('status').textContent = words);
-    const checkName = () => check(part('name'), part('name').value.trim() ? '' : 'Add your name so I know who is asking.');
-    const checkEmail = () =>
-      check(part('email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(part('email').value.trim()) ? '' : 'Add your email so I can reply, like you@company.com.');
-    const offer = (answers, note) => {
-      part('message-text').value = message(answers);
-      part('mail').href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject(answers))}&body=${encodeURIComponent(part('message-text').value)}`;
-      part('message').hidden = false;
-      say(note);
-    };
-
-    el.addEventListener('input', (e) => {
-      if (e.target === part('message-text')) return;
-      changed();
-      say('');
-      part('message').hidden = true;
-      if (e.target.getAttribute('aria-invalid')) (e.target === part('name') ? checkName : checkEmail)();
-    });
-
-    el.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const okName = checkName();
-      const okEmail = checkEmail();
-      if (!okName || !okEmail) {
-        part(okName ? 'email' : 'name').focus();
-        return;
-      }
-      const answers = Object.fromEntries(new FormData(el));
-      const url = form.dataset.sendTo;
-      if (!url) {
-        offer(answers, ready);
-        return;
-      }
-      const button = el.querySelector('[type=submit]');
-      button.disabled = true;
-      say('Sending…');
-      try {
-        const reply = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name: answers.name,
-            email: answers.email,
-            botcheck: answers.botcheck,
-            subject: subject(answers),
-            message: message(answers),
-            from_name: 'Your website',
-            ...(form.dataset.key && { access_key: form.dataset.key }),
-          }),
-        });
-        const result = await reply.json();
-        if (!reply.ok || result.success === false) throw new Error(reply.status);
-        el.reset();
-        changed();
-        say(sent);
-      } catch {
-        offer(answers, `That did not send. Open it in your email, or copy it and send it to ${form.dataset.email}.`);
-      }
-      button.disabled = false;
-    });
-
-    part('copy').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(part('message-text').value);
-        say(`Copied. Send it to ${form.dataset.email}.`);
-      } catch {
-        part('message-text').select();
-        say(`Your message is selected. Copy it and send it to ${form.dataset.email}.`);
-      }
-    });
-    changed();
-  };
-
+  const { wire } = window.site;
   const question = (name) => (name === 'colours' ? $('colour-field').querySelector('legend') : name === 'profile' ? { textContent: 'My LinkedIn' } : document.querySelector(`label[for=${name}]`)).textContent;
   wire(form, '', {
     subject: (a) => `${a.need}: ${a.name}`,
@@ -722,13 +641,3 @@
   restart();
   document.fonts.load("800 200px 'Bricolage Grotesque'", canvas.dataset.text).then(restart, () => {});
 })();
-
-// Browsers keep a saved copy of the page for about ten minutes. If a newer version is online, load it once, while the visitor is still at the top.
-const version = document.documentElement.dataset.version;
-if (version && performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
-  fetch(location.pathname + location.search, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).then((page) => {
-    const newest = page.match(/<html[^>]* data-version="(\w+)"/)?.[1];
-    if (!newest || newest === version || scrollY > 200) return;
-    location.reload();
-  }).catch(() => {});
-}

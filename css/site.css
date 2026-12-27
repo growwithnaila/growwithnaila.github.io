@@ -451,7 +451,7 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
 .ask .six{margin:clamp(30px,3.6vw,48px) 0 0}
 .ask .five{grid-template-columns:repeat(5,1fr)}
 .ask .five i{background:var(--bubble)}
-.always{margin-top:clamp(32px,4vw,52px);text-wrap:balance}
+.before{margin-bottom:clamp(20px,2.4vw,32px);font-size:clamp(21px,2vw,28px);font-weight:700;line-height:1.35;text-wrap:balance}
 /* The gift */
 .gift-box{position:relative;display:block;width:min(350px,82%);aspect-ratio:1;margin:clamp(20px,3vw,40px) auto 0;padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;animation:nudge 3.6s 1s ease-in-out infinite}
 .gift-box:disabled{cursor:default}
@@ -498,3 +498,4 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
   .guide .blank{aspect-ratio:auto;min-height:150px;padding:44px 4.6% 52px;align-content:start}
   .guide .blank p{max-width:11em;text-wrap:balance}
 }
+.before+h2{font-size:clamp(40px,5vw,72px)}

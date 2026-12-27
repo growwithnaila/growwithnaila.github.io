@@ -397,6 +397,13 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
   100%{opacity:1;transform:translate(var(--x),62cqw) rotate(var(--r)) rotateX(400deg)}
 }
 
+/* The logo closes the page, and slides in at the top when a visitor scrolls back up */
+.signature{position:relative;padding:clamp(52px,6vw,88px) 20px;background:var(--ground)}
+.signature img{width:min(480px,100%);height:auto;margin:0 auto}
+.top-logo{position:fixed;inset:0 0 auto;z-index:8;display:grid;place-items:center;padding:9px;background:var(--ground);box-shadow:0 1.5px 0 var(--baby);transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s}
+.top-logo.shown{transform:none;visibility:visible}
+.top-logo img{width:auto;height:46px}
+
 @media(prefers-reduced-motion:reduce){
   #results{height:auto}
   html{scroll-behavior:auto}

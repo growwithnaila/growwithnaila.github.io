@@ -72,6 +72,14 @@
       post.querySelector('summary').focus({ preventScroll: true });
     }));
 
+  /* The small logo at the top shows only while a visitor scrolls back up */
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - lastY) < 8) return;
+    $('top-logo').classList.toggle('shown', scrollY < lastY && scrollY > innerHeight);
+    lastY = scrollY;
+  }, { passive: true });
+
   /* Opens a banner in full */
   const viewer = $('viewer');
   const pieces = [...document.querySelectorAll('#all-banners a[data-open]')];

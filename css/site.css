@@ -449,13 +449,18 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
 .good .soon{margin-top:clamp(32px,4vw,52px)}
 .free .ask{background:var(--blush);overflow:hidden}
 .ask .six{margin:clamp(30px,3.6vw,48px) 0 0}
-.ask .six i{background:#fff}
-.ask .six i:last-child{background:var(--bubble)}
+.ask .five{grid-template-columns:repeat(5,1fr)}
+.ask .five i{background:var(--bubble)}
+.always{margin-top:clamp(32px,4vw,52px);text-wrap:balance}
 /* The gift */
 .gift-box{position:relative;display:block;width:min(350px,82%);aspect-ratio:1;margin:clamp(20px,3vw,40px) auto 0;padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;animation:nudge 3.6s 1s ease-in-out infinite}
 .gift-box:disabled{cursor:default}
 .gift-box>img{position:absolute;inset:0;width:100%;height:100%}
 .gift-box:not(:disabled):hover .lid{transform:translateY(-3%) rotate(-2deg)}
+.gift-spot{position:relative;max-width:620px;margin:0 auto}
+.sparkles svg{position:absolute;height:auto;margin-left:-14px;fill:var(--bubble);animation:twinkle 2.8s var(--d) ease-in-out infinite}
+.sparkles svg:nth-child(even){fill:#fff}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.55) rotate(25deg)}}
 .lid{transition:transform .25s;transform-origin:50% 40%}
 .inside{position:absolute;left:-10%;top:-3%;width:120%;transform:translateY(62%);visibility:hidden}
 .inside img{display:block;width:100%;height:auto}

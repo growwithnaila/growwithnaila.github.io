@@ -42,25 +42,9 @@ main>section{padding-block:clamp(84px,10vw,150px)}
 h1,h2,h3,.closing,.result,.sentence,.big,.sign,.cost{font-family:var(--display);font-weight:800;text-wrap:balance}
 h1{font-size:clamp(43px,min(11vw,10svh),132px);line-height:.96;letter-spacing:-.045em}
 h1>span{display:block}
-h1 b{font-weight:inherit;letter-spacing:-.045em}
+h1 b{font-weight:inherit}
 .g1{font-size:.52em}.g2{font-size:.7em}.g3{font-size:.92em}.g4{font-size:1.1em}.g5{font-size:1.5em}
 h1 .nowrap{display:inline}
-/* Mini Naila sits on the N. The seat is a point on the line the letters stand on, so she stays put at every size. */
-.g5{color:var(--line)}
-.seat{position:relative;display:inline-block;width:0;height:0}
-.seat img{position:absolute;z-index:1;left:.035em;bottom:.335em;width:.71em;max-width:none;height:auto;animation:sit .7s var(--at) cubic-bezier(.3,1.5,.5,1) backwards}
-.written .seat img{animation:none}
-@keyframes sit{from{opacity:0;transform:translateY(-.5em)}30%{opacity:1}}
-/* On a wide screen the first line sits over "With", so there is room for Mini Naila beside it. On a phone the lines part. */
-@media(min-width:761px){
-  h1{display:inline-block;padding-top:.62em;font-size:clamp(84px,min(13vw,15.5svh),180px);line-height:.8;text-align:left}
-  h1>span:first-child{font-size:.265em;word-spacing:.1em}
-  .g1{font-size:.72em}.g2{font-size:.86em}.g3,.g4{font-size:1em}.g5{font-size:1.3em}
-}
-@media(max-width:760px){
-  h1{font-size:clamp(43px,min(13vw,10svh),80px)}
-  h1>span+span{margin-top:.95em}
-}
 h2,.closing{font-size:clamp(44px,7.4vw,108px);line-height:.98;letter-spacing:-.04em}
 h3{line-height:1.05;letter-spacing:-.03em}
 .lead{max-width:34em;margin:24px auto 0;font-size:clamp(18px,1.5vw,21px);text-wrap:balance}
@@ -74,10 +58,10 @@ h3{line-height:1.05;letter-spacing:-.03em}
 .row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:center;margin-top:40px}
 
 /* The front desk */
-.hero{padding:clamp(28px,5svh,60px) 0 0!important;background:var(--blush)}
+.hero{padding:clamp(28px,5svh,60px) 0 0!important;background:var(--ground)}
 .hero .lead{max-width:none;margin-top:clamp(10px,1.4svh,16px)}
 .line{display:inline-block;text-wrap:balance}
-.scene{position:relative;width:clamp(min(100vw,480px),calc((100svh - 625px)*1.82),1180px);max-width:100vw;margin:-1.4% auto 0;aspect-ratio:6/3.3;container-type:inline-size}
+.scene{position:relative;width:clamp(min(100vw,480px),calc((100svh - 576px)*1.82),1180px);max-width:100vw;margin:-3.4% auto 0;aspect-ratio:6/3.3;container-type:inline-size}
 .scene .dock{position:absolute;left:21.25%;bottom:-23.7%;width:57.5%}
 .props{position:absolute;inset:0;z-index:2;width:100%;height:100%}
 .counter{position:relative;z-index:2;padding:clamp(16px,2.4svh,30px) 0 clamp(20px,3svh,40px);background:var(--baby)}
@@ -85,8 +69,6 @@ h3{line-height:1.05;letter-spacing:-.03em}
 .proof{margin-top:clamp(12px,1.8svh,18px);font-weight:700}
 .counter .button{margin-top:clamp(14px,2svh,24px)}
 @media(max-width:560px){.hero .lead{padding:0 6px}.scene{margin-top:14px}}
-/* Low laptop windows: everything a little smaller, so the button still shows without scrolling */
-@media(min-width:761px) and (max-height:720px){.hero{padding-top:14px!important}h1{font-size:clamp(70px,15svh,108px)}.scene{width:clamp(330px,66svh,460px);margin-top:4px}.sign{font-size:clamp(31px,8svh,56px)}.counter .button{min-height:50px}}
 
 /* Mini Naila and the money */
 .dock,.mini{aspect-ratio:3/3.18}

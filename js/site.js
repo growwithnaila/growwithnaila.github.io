@@ -714,3 +714,14 @@
   restart();
   document.fonts.load("800 200px 'Bricolage Grotesque'", canvas.dataset.text).then(restart, () => {});
 })();
+
+// Browsers keep a saved copy of the page for about ten minutes. If a newer version is online, load it once, while the visitor is still at the top.
+const version = document.documentElement.dataset.version;
+if (version) {
+  fetch(location.pathname + location.search, { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).then((page) => {
+    const newest = page.match(/<html[^>]* data-version="(\w+)"/)?.[1];
+    if (!newest || newest === version || scrollY > 200 || sessionStorage.getItem('loaded') === newest) return;
+    sessionStorage.setItem('loaded', newest);
+    location.reload();
+  }).catch(() => {});
+}

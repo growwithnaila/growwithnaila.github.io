@@ -7,6 +7,24 @@
   const card = $('yours');
   const cardName = $('yours-name');
 
+  // The gift: it shakes, bursts, and shows the result with the form under it. Without this script the form is simply there.
+  const gift = $('gift');
+  const opened = $('opened');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  opened.hidden = true;
+  gift.addEventListener('click', () => {
+    if (gift.classList.contains('shaking')) return;
+    gift.classList.add('shaking');
+    setTimeout(() => {
+      gift.classList.add('open');
+      gift.disabled = true;
+      $('hint').hidden = true;
+      opened.hidden = false;
+      $('result').focus({ preventScroll: true });
+      setTimeout(() => $('result').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }), calm.matches ? 0 : 900);
+    }, calm.matches ? 0 : 700);
+  });
+
   window.site.wire(form, '', {
     from: 'Free banner page',
     needs: { profile: 'Add your LinkedIn link so I can look at it.' },

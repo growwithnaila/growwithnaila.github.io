@@ -415,6 +415,7 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
   #results{height:auto}
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
+  .open .lid{visibility:hidden}
   .copy,.pause{display:none!important}
   .freed .throw{display:none}
   .lane{overflow-x:auto}
@@ -446,10 +447,39 @@ footer .scene{width:min(100vw,max(520px,min(940px,(100svh - 440px)*1.82)));margi
 .pins{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,14px);margin-top:18px}
 .pins li{display:grid;place-items:center;min-height:clamp(76px,10vw,112px);padding:10px;background:var(--blush);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
 .good .soon{margin-top:clamp(32px,4vw,52px)}
-.free .ask{background:var(--blush)}
-.ask .six{margin:clamp(30px,3.6vw,48px) 0}
+.free .ask{background:var(--blush);overflow:hidden}
+.ask .six{margin:clamp(30px,3.6vw,48px) 0 0}
 .ask .six i{background:#fff}
 .ask .six i:last-child{background:var(--bubble)}
+/* The gift */
+.gift-box{position:relative;display:block;width:min(350px,82%);aspect-ratio:1;margin:clamp(20px,3vw,40px) auto 0;padding:0;border:0;background:none;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;animation:nudge 3.6s 1s ease-in-out infinite}
+.gift-box:disabled{cursor:default}
+.gift-box>img{position:absolute;inset:0;width:100%;height:100%}
+.gift-box:not(:disabled):hover .lid{transform:translateY(-3%) rotate(-2deg)}
+.lid{transition:transform .25s;transform-origin:50% 40%}
+.inside{position:absolute;left:-10%;top:-3%;width:120%;transform:translateY(62%);visibility:hidden}
+.inside img{display:block;width:100%;height:auto}
+.burst{position:absolute;left:50%;top:42%;pointer-events:none}
+.burst>*{position:absolute;opacity:0}
+.burst svg{width:11cqw;margin:-5cqw;fill:var(--bubble)}
+.burst svg:nth-child(3n){fill:#fff}
+.burst img{width:24cqw;margin:-5cqw -12cqw}
+.shaking{animation:shake .7s linear both}
+.open{animation:none}
+.open .lid{animation:lid 1.1s cubic-bezier(.2,.7,.5,1) both}
+.open .inside{visibility:visible;transform:none;animation:popup .8s .08s cubic-bezier(.2,1.5,.4,1) backwards}
+.open .burst>*{animation:burst 1.7s cubic-bezier(.1,.75,.35,1) both}
+@keyframes nudge{0%,78%,100%{transform:none}82%,90%{transform:rotate(-2.5deg)}86%,94%{transform:rotate(2.5deg)}}
+@keyframes shake{0%{transform:none}15%,45%,75%{transform:rotate(-5deg) scale(1.02)}30%,60%{transform:rotate(5deg) scale(1.03)}88%{transform:scale(1.08,.9)}100%{transform:none}}
+@keyframes lid{0%{transform:none}55%{opacity:1}100%{opacity:0;transform:translate(74%,-62%) rotate(68deg)}}
+@keyframes popup{from{transform:translateY(62%)}}
+@keyframes burst{0%{opacity:1;transform:scale(.2)}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s))}}
+.news{margin:clamp(20px,2.6vw,34px) auto clamp(36px,4vw,56px);outline:0}
+.news h3{font-size:clamp(44px,6.4vw,84px)}
+.news p{max-width:27em;margin:14px auto 0;font-size:clamp(19px,1.7vw,24px);text-wrap:balance}
+.send{text-align:center}
+.send p{margin-top:16px;text-wrap:balance}
+#opened[hidden],.hint[hidden]{display:none}
 .ask form{margin-top:clamp(40px,4.6vw,64px)}
 .blank{display:grid;align-content:center;aspect-ratio:4/1;padding:0 27%;background:var(--baby);color:var(--ink);transition:background .35s,color .35s}
 .blank strong{font:800 clamp(14px,4.6cqw,35px)/1.05 var(--display);letter-spacing:-.03em;text-align:center;text-wrap:balance}

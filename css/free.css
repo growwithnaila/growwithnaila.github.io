@@ -11,7 +11,7 @@
 .guide .sheet-card{padding-bottom:0}
 /* Mini Naila sits on the top edge of the profile, legs in front of it. */
 .sitter{position:absolute;z-index:1;right:6%;bottom:calc(100% - clamp(30px,5.4vw,62px));width:clamp(84px,14vw,158px);height:auto;transform-origin:50% 72%;animation:sway 5.2s ease-in-out infinite alternate}
-.guide .yours .sitter{bottom:auto;top:0;transform:translateY(-70%);animation:none}
+.guide .yours .sitter{bottom:auto;top:0;translate:0 -70%}
 .guide .sheet-card h3{font-size:clamp(25px,2.8vw,36px)}
 .guide .sheet-card p{max-width:31em;margin-top:6px;padding:0;text-wrap:pretty}
 .guide .blank{padding:0 26% 0 calc(4.6% + clamp(84px,16cqw,168px) + clamp(16px,2.6vw,28px));background:var(--blush)}
@@ -22,6 +22,61 @@
 .part{padding:clamp(20px,2.4vw,30px) 4.6%;border-top:1.5px solid var(--baby)}
 .pins{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,14px);margin-top:18px}
 .pins li{display:grid;place-items:center;min-height:clamp(76px,10vw,112px);padding:10px;background:var(--blush);font-weight:700;line-height:1.25;text-align:center;text-wrap:balance}
+/* On the way down, the empty profile fills itself in: grey bars first, then the words. js/free.js adds "alive" and "in". */
+.gift .button{animation:rise .6s 3.2s cubic-bezier(.2,1.4,.4,1) backwards}
+.written .gift .button{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.fill{position:relative}
+.alive .fill>*{transition:clip-path .8s var(--wait,0s) cubic-bezier(.35,.1,.3,1)}
+.alive .fill:not(.in)>*{clip-path:inset(-10% 100% -10% 0)}
+.alive .fill h3{--wait:.12s}
+.alive .fill p{--wait:.3s}
+.alive .fill .pins{--wait:.55s}
+.alive .fill::before{content:"";position:absolute;left:var(--x,4.6%);top:50%;width:min(46%,300px);height:46px;margin-top:-23px;background:linear-gradient(#E6E6E6 0 0) 0 0/62% 16px no-repeat,linear-gradient(#EFEFEF 0 0) 0 100%/100% 12px no-repeat;opacity:0;transition:opacity .35s}
+.alive .fill:not(.in)::before{opacity:1}
+.alive .blank.fill{--x:calc(4.6% + clamp(84px,16cqw,168px) + clamp(16px,2.6vw,28px))}
+.alive .top-part>.fill{--x:0px;flex:1}
+.alive .sitter{opacity:0}
+.alive .in .sitter{opacity:1;animation:land .8s cubic-bezier(.3,1.5,.5,1) backwards,sway 5.2s .8s ease-in-out infinite alternate}
+@keyframes land{from{opacity:0;transform:translateY(-150px) rotate(-10deg)}}
+.alive .top-part svg{transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
+.alive .guide .yours:not(.in) .top-part svg{transform:scale(0)}
+/* The small banner above each tip */
+.demo{display:block;width:min(264px,82%);height:auto;margin:0 auto 22px;overflow:visible}
+.demo .b{fill:var(--baby)}
+.demo path{fill:none;stroke:#fff;stroke-width:2.400;stroke-linecap:round}
+.demo .line{stroke:var(--ink);stroke-width:7}
+.demo .photo{fill:var(--bubble);stroke:#fff;stroke-width:3}
+.demo .phone{fill:#fff;stroke:var(--ink);stroke-width:2.500}
+.demo .stamp circle{fill:var(--bubble)}
+.demo .stamp path{stroke-width:3.200;stroke-linejoin:round}
+.demo .noise{opacity:0}
+.demo .move{transform:translateX(56px)}
+.demo .shrink{transform:translate(65.500px,17px) scale(.255)}
+.demo .shrink .line{stroke-width:11}
+.alive .in .noise{animation:noise 5s infinite}
+.alive .in .say{animation:say 5s infinite}
+.alive .in .move{animation:move 5s infinite}
+.alive .in .photo{animation:photo 5s infinite}
+.alive .in .stamp{transform-origin:132px 26px;animation:stamp 5s infinite}
+.alive .in .shrink{animation:shrink 5s infinite}
+.alive .in .phone{animation:phone 5s infinite}
+.alive .in .shrink .line{animation:thick 5s infinite}
+@keyframes noise{0%,24%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+@keyframes say{0%,30%{opacity:0;stroke-dasharray:0 80}32%{opacity:1;stroke-dasharray:0 80}48%,92%{opacity:1;stroke-dasharray:80 80}97%,100%{opacity:0;stroke-dasharray:80 80}}
+@keyframes photo{0%,10%{transform:translateY(26px);opacity:0}24%,92%{transform:none;opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes move{0%,26%{transform:none}42%,92%{transform:translateX(56px)}100%{transform:none}}
+@keyframes stamp{0%,22%{transform:scale(2.4) rotate(-30deg);opacity:0}32%{transform:scale(.88);opacity:1}38%,92%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes shrink{0%,18%{transform:none}38%,90%{transform:translate(65.500px,17px) scale(.255)}100%{transform:none}}
+@keyframes phone{0%,22%{opacity:0}36%,90%{opacity:1}98%,100%{opacity:0}}
+@keyframes thick{0%,46%{stroke-width:5}58%,90%{stroke-width:13}100%{stroke-width:5}}
+/* The five free banners drop in one after another, and the gift arrives after them. */
+.alive .six i{transition:transform .5s cubic-bezier(.2,1.7,.4,1),opacity .2s}
+.alive .six i:nth-child(2){transition-delay:.12s}.alive .six i:nth-child(3){transition-delay:.24s}.alive .six i:nth-child(4){transition-delay:.36s}.alive .six i:nth-child(5){transition-delay:.48s}.alive .six i:nth-child(6){transition-delay:.6s}
+.alive .six:not(.in) i{opacity:0;transform:translateY(-34px) rotate(-8deg)}
+.alive .gift-spot:not(.in) .gift-box{opacity:0;animation:none}
+.alive .gift-spot.in .gift-box:not(.shaking){animation:arrive .9s .35s cubic-bezier(.3,1.5,.5,1) backwards,nudge 3.6s 2.2s ease-in-out infinite}
+@keyframes arrive{from{opacity:0;transform:translateY(70px) scale(.7)}}
 .good .soon{margin-top:clamp(32px,4vw,52px)}
 .free .ask{background:var(--blush);overflow:hidden}
 .ask .six{margin:clamp(30px,3.6vw,48px) 0 0}
@@ -77,5 +132,6 @@
 .before+h2{font-size:clamp(40px,5vw,72px)}
 
 @media(prefers-reduced-motion:reduce){
+  .demo .noise{display:none}
   .open .lid{visibility:hidden}
 }

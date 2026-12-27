@@ -11,6 +11,25 @@
   const gift = $('gift');
   const opened = $('opened');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Parts of the page come to life when they are scrolled into view. Without this script, or with less motion, everything is simply there.
+  if (!calm.matches) {
+    document.documentElement.classList.add('alive');
+    const watch = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      watch.unobserve(e.target);
+    }), { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.guide .part, .guide .blank, .top-part > div').forEach((el) => el.classList.add('fill'));
+    document.querySelectorAll('.fill, .good li, .ask .six, .gift-spot').forEach((el) => watch.observe(el));
+    // The profile card is taller than a phone, so Mini Naila lands when its top part shows.
+    new IntersectionObserver(([e], own) => {
+      if (!e.isIntersecting) return;
+      document.querySelector('.yours').classList.add('in');
+      own.disconnect();
+    }, { threshold: 0.6 }).observe(document.querySelector('.guide .blank'));
+  }
+  addEventListener('scroll', () => scrollY > 60 && document.body.classList.add('written'), { passive: true });
   opened.hidden = true;
   gift.addEventListener('click', () => {
     if (gift.classList.contains('shaking')) return;
